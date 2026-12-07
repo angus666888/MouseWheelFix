@@ -1,0 +1,201 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B10000010000000000000001 /* ScrollDescriptorParser.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B20000010000000000000001 /* ScrollDescriptorParser.cpp */; };
+		B10000020000000000000001 /* MouseWheelVirtualDevice.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B20000020000000000000001 /* MouseWheelVirtualDevice.cpp */; };
+		B10000030000000000000001 /* MouseWheelFix.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B20000030000000000000001 /* MouseWheelFix.cpp */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		B20000010000000000000001 /* ScrollDescriptorParser.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = src/core/ScrollDescriptorParser.cpp; sourceTree = "<group>"; };
+		B20000020000000000000001 /* MouseWheelVirtualDevice.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = src/macos/MouseWheelVirtualDevice.cpp; sourceTree = "<group>"; };
+		B20000030000000000000001 /* MouseWheelFix.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = src/macos/MouseWheelFix.cpp; sourceTree = "<group>"; };
+		B20000040000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = src/macos/Info.plist; sourceTree = "<group>"; };
+		B20000990000000000000001 /* MouseWheelFix.kext */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MouseWheelFix.kext; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		B30000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				B20000010000000000000001 /* ScrollDescriptorParser.cpp */,
+				B20000020000000000000001 /* MouseWheelVirtualDevice.cpp */,
+				B20000030000000000000001 /* MouseWheelFix.cpp */,
+				B20000040000000000000001 /* Info.plist */,
+				B30000020000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B30000020000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B20000990000000000000001 /* MouseWheelFix.kext */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B40000010000000000000001 /* MouseWheelFix */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B60000020000000000000001 /* Build configuration list for PBXNativeTarget "MouseWheelFix" */;
+			buildPhases = (
+				B50000010000000000000001 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MouseWheelFix;
+			productName = MouseWheelFix;
+			productReference = B20000990000000000000001 /* MouseWheelFix.kext */;
+			productType = "com.apple.product-type.kernel-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B00000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			buildConfigurationList = B60000010000000000000001 /* Build configuration list for PBXProject "MouseWheelFix" */;
+			compatibilityVersion = "Xcode 13.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en);
+			mainGroup = B30000010000000000000001;
+			productRefGroup = B30000020000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B40000010000000000000001 /* MouseWheelFix */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B50000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000010000000000000001 /* ScrollDescriptorParser.cpp in Sources */,
+				B10000020000000000000001 /* MouseWheelVirtualDevice.cpp in Sources */,
+				B10000030000000000000001 /* MouseWheelFix.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		B70000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = x86_64;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGNING_ALLOWED = NO;
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		B70000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = x86_64;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGNING_ALLOWED = NO;
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		B70000030000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "";
+				GCC_ENABLE_CPP_EXCEPTIONS = NO;
+				GCC_ENABLE_CPP_RTTI = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/include",
+					"$(MACKERNELSDK)/Headers",
+				);
+				INFOPLIST_FILE = src/macos/Info.plist;
+				KERNEL_EXTENSION = YES;
+				KERNEL_EXTENSION_HEADER_SEARCH_PATHS = "$(MACKERNELSDK)/Headers";
+				KERNEL_FRAMEWORK_HEADERS = "$(MACKERNELSDK)/Headers";
+				LIBRARY_SEARCH_PATHS = (
+					"$(MACKERNELSDK)/Library/x86_64",
+					"$(inherited)",
+				);
+				MACKERNELSDK = "$(PROJECT_DIR)/MacKernelSDK";
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MODULE_NAME = angus.ai.mousewheelfix;
+				MODULE_VERSION = 1.0.6;
+				PRODUCT_BUNDLE_IDENTIFIER = angus.ai.mousewheelfix;
+				PRODUCT_NAME = MouseWheelFix;
+				WRAPPER_EXTENSION = kext;
+			};
+			name = Debug;
+		};
+		B70000040000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "";
+				GCC_ENABLE_CPP_EXCEPTIONS = NO;
+				GCC_ENABLE_CPP_RTTI = NO;
+				GCC_OPTIMIZATION_LEVEL = s;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/include",
+					"$(MACKERNELSDK)/Headers",
+				);
+				INFOPLIST_FILE = src/macos/Info.plist;
+				KERNEL_EXTENSION = YES;
+				KERNEL_EXTENSION_HEADER_SEARCH_PATHS = "$(MACKERNELSDK)/Headers";
+				KERNEL_FRAMEWORK_HEADERS = "$(MACKERNELSDK)/Headers";
+				LIBRARY_SEARCH_PATHS = (
+					"$(MACKERNELSDK)/Library/x86_64",
+					"$(inherited)",
+				);
+				MACKERNELSDK = "$(PROJECT_DIR)/MacKernelSDK";
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MODULE_NAME = angus.ai.mousewheelfix;
+				MODULE_VERSION = 1.0.6;
+				PRODUCT_BUNDLE_IDENTIFIER = angus.ai.mousewheelfix;
+				PRODUCT_NAME = MouseWheelFix;
+				WRAPPER_EXTENSION = kext;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B60000010000000000000001 /* Build configuration list for PBXProject "MouseWheelFix" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B70000010000000000000001 /* Debug */,
+				B70000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B60000020000000000000001 /* Build configuration list for PBXNativeTarget "MouseWheelFix" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B70000030000000000000001 /* Debug */,
+				B70000040000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = B00000010000000000000001 /* Project object */;
+}

@@ -1,0 +1,7 @@
+MacKernelSDK/
+build/
+build_tests/
+DerivedData/
+.DS_Store
+*.xcuserstate
+xcuserdata/

@@ -47,44 +47,42 @@ MouseWheelFix/
 ├── LICENSE                   # GNU General Public License v3.0
 ├── NOTICE                    # GPLv3 Section 7(b) 署名与开源要求
 └── README.md
-依赖声明、编译与安装
-依赖声明
-运行时依赖：零第三方 Kext 依赖，仅链接 macOS 系统内建 IOHIDFamily 与核心 KPI（com.apple.kpi.{bsd,iokit,libkern,mach}），完整保留 SIP，无需修改系统分区。
+```
 
-编译期依赖：本仓库不内置第三方 SDK；编译前请自行克隆 BSD-3-Clause 协议的 acidanthera/MacKernelSDK 至项目根目录 MacKernelSDK/（用于补齐现代 Xcode 删减的内核 IOHIDDevice.h / IOHIDInterface.h 头文件并兼容 macOS 10.15–26）。
+## 依赖声明、编译与安装
 
-编译与测试
-运行主机端 C++17 自动化校验（macOS / Linux）：
+### 依赖声明
+- **运行时依赖**：**零第三方 Kext 依赖**，仅链接 macOS 系统内建 `IOHIDFamily` 与核心 KPI（`com.apple.kpi.{bsd,iokit,libkern,mach}`），完整保留 SIP，无需修改系统分区。
+- **编译期依赖**：本仓库**不内置第三方 SDK**；编译前请自行克隆 BSD-3-Clause 协议的 [`acidanthera/MacKernelSDK`](https://github.com/acidanthera/MacKernelSDK) 至项目根目录 `MacKernelSDK/`（用于补齐现代 Xcode 删减的内核 `IOHIDDevice.h` / `IOHIDInterface.h` 头文件并兼容 macOS 10.15–26）。
 
-Bash
-make clean && make test
-编译 MouseWheelFix.kext（macOS）：
+### 编译与测试
+1. 运行主机端 C++17 自动化校验（macOS / Linux）：
+   ```bash
+   make clean && make test
+   ```
+2. 编译 `MouseWheelFix.kext`（macOS）：
+   ```bash
+   git clone https://github.com/acidanthera/MacKernelSDK.git MacKernelSDK
+   ./scripts/build_kext.sh
+   ```
+   也可直接用 Xcode 打开 `MouseWheelFix.xcodeproj` 选择 `MouseWheelFix`（`x86_64`）编译。
 
-Bash
-git clone [https://github.com/acidanthera/MacKernelSDK.git](https://github.com/acidanthera/MacKernelSDK.git) MacKernelSDK
-./scripts/build_kext.sh
-也可直接用 Xcode 打开 MouseWheelFix.xcodeproj 选择 MouseWheelFix（x86_64）编译。
+### OpenCore 注入与验证
+1. 将编译好的 `MouseWheelFix.kext` 放入 `EFI/OC/Kexts/` 并在 `config.plist -> Kernel -> Add` 中启用（`ExecutablePath = Contents/MacOS/MouseWheelFix`，`PlistPath = Contents/Info.plist`）。
+2. 在 macOS **系统设置 → 触控板** 中**开启「自然滚动」**，重启即可实现「触控板自然滚动 + USB/蓝牙鼠标传统滚动」。
+3. 重启后可用只读命令核验挂载状态：
+   ```zsh
+   kmutil showloaded --list-only 2>/dev/null | grep -i mousewheel
+   ioreg -r -c MouseWheelFix -d 2 | grep -E "MouseWheelFix|Invert|HasVerticalWheel|HasHorizontalPan"
+   ```
 
-OpenCore 注入与验证
-将编译好的 MouseWheelFix.kext 放入 EFI/OC/Kexts/ 并在 config.plist -> Kernel -> Add 中启用（ExecutablePath = Contents/MacOS/MouseWheelFix，PlistPath = Contents/Info.plist）。
+## 当前支持范围与边界
+- **支持范围**：macOS 10.15 Catalina – macOS 26 Tahoe（x86_64）；所有通过标准 HID 报表上报 `Wheel (0x01:0x38)` 或 `AC Pan (0x0C:0x0238)` 的有线 USB、2.4G 接收器、传统蓝牙与 BLE 鼠标。
+- **明确边界**：不干预内置/外置触控板（如 `ElanI2C` / Apple Trackpad）及 Apple Magic Mouse 的纯多点触控手势滚动。
 
-在 macOS 系统设置 → 触控板 中开启「自然滚动」，重启即可实现「触控板自然滚动 + USB/蓝牙鼠标传统滚动」。
+## 开源协议与署名要求
 
-重启后可用只读命令核验挂载状态：
-
-Bash
-kmutil showloaded --list-only 2>/dev/null | grep -i mousewheel
-ioreg -r -c MouseWheelFix -d 2 | grep -E "MouseWheelFix|Invert|HasVerticalWheel|HasHorizontalPan"
-当前支持范围与边界
-支持范围：macOS 10.15 Catalina – macOS 26 Tahoe（x86_64）；所有通过标准 HID 报表上报 Wheel (0x01:0x38) 或 AC Pan (0x0C:0x0238) 的有线 USB、2.4G 接收器、传统蓝牙与 BLE 鼠标。
-
-明确边界：不干预内置/外置触控板（如 ElanI2C / Apple Trackpad）及 Apple Magic Mouse 的纯多点触控手势滚动。
-
-开源协议与署名要求
-本项目采用 GNU General Public License v3.0 (GPL-3.0) 协议开源，并附带 NOTICE 中的 GPLv3 Section 7(b) 署名条款：
-
-任何二次分发、修改、衍生作品或集成（源码或二进制形式）均须在显著位置保留原作者 Angus (angus666888) 署名及本仓库链接；
-
-必须完整保留根目录下的 LICENSE、NOTICE 文件与源码版权头；
-
-任何衍生作品均须继续以 GPL-3.0（或更高版本） 完整公开对应源代码。
+本项目采用 **[GNU General Public License v3.0 (GPL-3.0)](https://www.google.com/search?q=LICENSE)** 协议开源，并附带 [NOTICE](https://www.google.com/search?q=NOTICE) 中的 GPLv3 Section 7(b) 署名条款：
+- 任何二次分发、修改、衍生作品或集成（源码或二进制形式）均须在显著位置保留原作者 **Angus (angus666888)** 署名及本仓库链接；
+- 必须完整保留根目录下的 `LICENSE`、`NOTICE` 文件与源码版权头；
+- 任何衍生作品均须继续以 **GPL-3.0（或更高版本）** 完整公开对应源代码。
